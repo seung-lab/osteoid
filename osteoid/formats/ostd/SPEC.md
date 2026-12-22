@@ -582,5 +582,5 @@ William Silversmith
 Acknowledgements
 ----------------
 
-Thank you to Wan-Qing Yu, Forrest Collman, Xiang Ji, and LLM models Claude, Qwen, and Chat GPT for iterative review comments refining this specification.
+Thank you to Wan-Qing Yu, Forrest Collman, Xiang Ji, and LLM models Claude, DeepSeek, Qwen, and Chat GPT for iterative review comments refining this specification. Thank you to Shayan Afshar for testing the release candidate.
 
