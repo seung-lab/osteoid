@@ -82,3 +82,74 @@ skel.viewer(color_by='component', library='matplotlib')
 skel.viewer(library='vtk')
 ```
 
+## `ostd` Format
+
+This repo also includes the specification and implementation of the `ostd` format which is an efficient format for transmitting skeletons that may have loops with complex vertex attributes.
+
+You can save and load `ostd` files by simply using `skel.save("name.ostd")` and `skel = osteoid.load("name.ostd")` so long as the ostd extension is present. 
+
+You can take advantage of the format by using `osteoid.formats.ostd.OstdSkeleton` to specify e.g. draco compression of vertices, to specify the geometric frame, append additional parts to a file, read metadata without recomputing features, and more!
+
+See [SPEC](https://github.com/seung-lab/osteoid/blob/main/osteoid/formats/ostd/SPEC.md) for more information about the format.
+
+### CLI
+
+You can inspect `ostd` files using the CLI (version 0.8.0 shown below):
+
+```bash
+$ ostd --help
+
+  convert     Convert a skeleton from one format to another.
+  convertall  Convert many skeletons from one format to another.
+  ids         Prints all unique ids in the potentially multi-part ostd file.
+  info        Print basic information about this file.
+  license     Prints the license for this library and cli tool.
+  view        Visualize an .swc, .ostd, or .npy file.
+
+$ ostd convert NAME.swc NAME.ostd # and vice versa
+
+$ ostd info NAME.ostd # prints information
+
+magic:             b'ostd'
+version:           0
+
+id:                0
+
+num verts:         48184
+num edges:         48183
+
+num components:    1
+cable length:      10801181.000 nm
+graph type:        TREE
+
+vertex dtype:      F32
+edge dtype:        U16
+
+vert compression:  NONE
+edge compression:  NONE
+
+current space:     0
+has_transform?:    False
+coord frame:       +X-Y-Z
+
+header bytes:      80 bytes
+vertex bytes:      578212 bytes
+edge bytes:        19754 bytes
+attr header bytes: 66 bytes
+total bytes:       839040 bytes
+
+crc16:             24853
+
+Spaces Available:
+0: PHYSICAL, nm
+
+attributes:
+radius (nm, float32)
+vertex_types (dimensionless, uint8)
+
+num parts: 1
+```
+
+
+
+
