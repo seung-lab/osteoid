@@ -3,13 +3,14 @@ requires = [
     "setuptools>=61.0.0",
     "wheel",
     "pybind11",
-    "numpy"
+    "numpy",
+    "click",
 ]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "osteoid"
-version = "0.7.4"
+version = "0.8.0"
 description = "Skeleton object used for representing neurons, adjacent cells, and organelles."
 authors = [
     {name = "William Silversmith",email = "william.silversmith@gmail.com"}
@@ -22,7 +23,11 @@ dependencies = [
     "networkx (>=3.0.0,<4.0.0)",
     "numpy (>=1.17.0,<3.0.0)",
     "pybind11",
+    "google_crc32c",
 ]
 
+[project.scripts]
+ostd = "osteoid.cli:main"
+
 [tool.setuptools]
-packages = ["osteoid", "osteoid.formats"]
+packages = ["osteoid", "osteoid.formats", "osteoid.formats.ostd"]
