@@ -545,6 +545,15 @@ class Skeleton:
         transform=self.transform,
         default_attributes=self.default_attributes,
       )
+    elif len(nodes) == 1:
+      return Skeleton(
+        vertices=nodes.copy(),
+        segid=self.id, 
+        space=self.space, 
+        extra_attributes=self.extra_attributes,
+        transform=self.transform,
+        default_attributes=self.default_attributes,
+      )
     
     eff_vertices, uniq_idx, idx_representative = fastremap.unique(
       nodes, axis=0, return_index=True, return_inverse=True
